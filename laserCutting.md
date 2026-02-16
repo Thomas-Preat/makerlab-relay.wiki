@@ -38,21 +38,21 @@
 
 ## Parametres d’utilisation
 
-J'ai indiqué quelques recommandations pour chaque nombre de passage pour éviter au maximum les brûlures. A adapter en fonction des préférences. Il y a les mesures pour du bois de 4 mm et de 3 mm. Pour des tests avec d'autres épaisseurs, il y a le fichier `metrique.lbrn2`
+J'ai indiqué quelques recommandations pour chaque nombre de passage pour éviter au maximum les brûlures. A adapter en fonction des préférences. Il y a les mesures pour du bois de 4 mm et de 3 mm. Pour des tests avec d'autres épaisseurs, il y a le fichier `metrique.lbrn2` (_Ne pas oublier de vérifier les paramètres du fichier_).
 
 ### Bois 4mm
 
-#### Recommandations
+<details>
+<h4> Recommandations</h4>
 
-| nom        | vitesse | puissance(%) | nb passage |
-| ---------- | ------- | ------------ | ---------- |
-| découpes   | 300     | 60           | 4          |
-|            | 300     | 80           | 3          |
-| lignes     | 3000    | 40           | 4          |
-|            | 3000    | 40           | 3          |
-|            | 3000    | 60           | 2          |
-|            | 1000    | 40           | 1          |
-| remlissage |         |              |            |
+| nom      | vitesse | puissance(%) | nb passage |
+| -------- | ------- | ------------ | ---------- |
+| découpes | 300     | 60           | 4          |
+|          | 300     | 80           | 3          |
+| lignes   | 3000    | 40           | 4          |
+|          | 3000    | 40           | 3          |
+|          | 3000    | 60           | 2          |
+|          | 1000    | 40           | 1          |
 
 #### Toutes les possibilités
 
@@ -60,20 +60,35 @@ J'ai indiqué quelques recommandations pour chaque nombre de passage pour évite
 <img alt="metrique4mm" width="50%" src="img/metrique4mm.jpg" />
 </details>
 
+</details>
+
+---
+
 ### Bois 3mm
 
-#### Recommandations
+<details>
+<h4> Recommandations</h4>
 
-| nom        | vitesse | puissance(%) | nb passage |
-| ---------- | ------- | ------------ | ---------- |
-| découpes   | 300     | 60           | 4          |
-|            | 300     | 80           | 3          |
-| lignes     | 300     | 60           | 2          |
-|            | 300     | 50           | 3          |
-|            | 600     | 70           | 4          |
-|            | 1000    | 40           | 1          |
-| remlissage |         |              |            |
+| nom      | vitesse | puissance(%) | nb passage |
+| -------- | ------- | ------------ | ---------- |
+| découpes | 300     | 60           | 4          |
+|          | 300     | 80           | 3          |
+| lignes   | 300     | 60           | 2          |
+|          | 300     | 50           | 3          |
+|          | 600     | 70           | 4          |
+|          | 1000    | 40           | 1          |
+
+#### Toutes les possibilités
 
 <details>
 <img alt="metrique3mm"  src="img/metrique3mm.jpg" />
+</details>
+</details>
+
+---
+
+### Remplissage
+
+<details>
+<img alt="metrique3mm" width="40%" src="img/remplissage.jpg" />
 </details>
