@@ -38,7 +38,7 @@
 
 ## Parametres d’utilisation
 
-J'ai indiqué quelques recommandations pour chaque nombre de passage pour éviter au maximum les brûlures. A adapter en fonction des préférences. Il y a les mesures pour du bois de 4 mm et de 3 mm. Pour des tests avec d'autres épaisseurs, il y a le fichier `metrique.lbrn2`
+J'ai indiqué quelques recommandations pour chaque nombre de passage pour éviter au maximum les brûlures. A adapter en fonction des préférences. Il y a les mesures pour du bois de 4 mm et de 3 mm. Pour des tests avec d'autres épaisseurs, il y a le fichier [metrique.lbrn2](https://github.com/Thomas-Preat/Stage-EPHEC-2026/blob/main/file_laser_cutting/metrique.lbrn2)
 
 ### Bois 4mm
 
