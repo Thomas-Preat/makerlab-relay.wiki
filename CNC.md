@@ -32,3 +32,10 @@
    </details>
 
    Mettez la largeur de piste à 12 mil. Ensuite, reliez vos différents composants selon les lignes jaunes. Il ne faut pas que les routes s'entrecroisent.
+
+4. ajouter dossier pcb-gcode master.
+
+   Afin de pouvoir créer le fichier gcode en lien avec le pcb créer à l'instant, il faut modifier le chemin de répertoire pour UPL. Choississez le répertoire `pcb-gcode-master`
+   <details>
+    <img alt="ULP" width="75%" src="img/PCB/path_ULP.png" />
+    </details>
