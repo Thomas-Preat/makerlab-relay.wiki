@@ -4,25 +4,25 @@
 
 ## FlatCam
 
-| avantages                            | incovénients                                   |
-| ------------------------------------ | ---------------------------------------------- |
-| Extrêmement fiable                   | Installation parfois difficile (Python / PyQt) |
-| Très précis pour l'isolation routing | Versions instables selon OS                    |
-| Automatisable (scripts)              | Interface vieillissante                        |
-| Aucun problème graphique             | Peut nécessiter des corrections manuelles      |
-| Léger et rapide                      |                                                |
+| avantages                         | incovénients                                         |
+| --------------------------------- | ---------------------------------------------------- |
+| Gratuit et open-source            | Installation parfois difficile (Python / PyQt)       |
+| Conçu spécifiquement pour les PCB | Versions instables selon OS                          |
+| Très précis pour l'isolation      | Interface vieillissante                              |
+| Réglages CAM très avancés         | Peut nécessiter des corrections manuelles            |
+| Compatible KiCad nativement       | Pas compatible avec les dernières versions de Python |
 
-=> Très puissant mais fragile. Excellent une fois configuré correctement.
+=> Très puissant et excellent une fois configuré correctement mais très complexe à installer et nécessite une version antérieur de python donc risqué
 
 ## pcb2gcode
 
-| avantages                            | incovénients                     |
-| ------------------------------------ | -------------------------------- |
-| Extrêmement fiable                   | Pas d'interface graphique        |
-| Très précis pour l'isolation routing | Configuration initiale technique |
-| Automatisable (scripts)              | Moins visuel pour débutant       |
-| Aucun problème graphique             |
-| Léger et rapide                      |
+| avantages                       | incovénients                                       |
+| ------------------------------- | -------------------------------------------------- |
+| Fonctionne en ligne de commande | Pas d'interface graphique (nécessite pcb2gcodeGUI) |
+| Très fiable sur les Gerbers     | Configuration initiale technique                   |
+| Automatisable via scripts       | Moins visuel pour débutant                         |
+| Léger et rapide                 |
+| Résultats reproductibles        |
 
 => La solution la plus robuste techniquement.
 
@@ -73,24 +73,24 @@ complexes.
 1. Conception électronique
 2. Nouveau schéma
    <details>
-   <img alt="new" width="75%" src="img/PCB/nouveau_schema.png" />
+   <img alt="Nouveau schéma dans Fusion 360" width="75%" src="img/PCB/nouveau_schema.png" />
    </details>
 3. Créer le schéma voulu (les bons composants sont un peu dur à trouver. Dans la partie détail ci-dessous, voici un problème que j'ai rencontré):
    <details>
    Dans la partie <i>Placer des composants</i>, pour les résistances, il faut changer le type de variante en <b>AXIAL-x.xMM</b>
-   <img alt="resistance" width="75%" src="img/PCB/resistor.png" />
+   <img alt="Choix de la variante de résistance AXIAL" width="75%" src="img/PCB/resistor.png" />
    </details>
 
 ### PCB
 
 1. Quand le schéma est terminé, cliquer sur `Basculer` pour créer le PCB
    <details>
-   <img alt="basculer" width="75%" src="img/PCB/basculer.png" />
+   <img alt="Bouton Basculer vers l’éditeur PCB" width="75%" src="img/PCB/basculer.png" />
    </details>
 2. Placer correctement les composants.
 3. Quand tous les composants sont bien placés, place au routage manuel (cad dessiner les chemins entre les composants).
    <details>
-   <img alt="routage" width="75%" src="img/PCB/routage.png" />
+   <img alt="Routage manuel des pistes PCB" width="75%" src="img/PCB/routage.png" />
    </details>
 
    Mettez la largeur de piste à 12 mil. Ensuite, reliez vos différents composants selon les lignes jaunes. Il ne faut pas que les routes s'entrecroisent.
@@ -99,16 +99,16 @@ complexes.
 
    Afin de pouvoir créer le fichier gcode en lien avec le pcb créer à l'instant, il faut modifier le chemin de répertoire pour UPL. Choississez le répertoire `pcb-gcode-master`
    <details>
-    <img alt="ULP" width="75%" src="img/PCB/path_ULP.png" />
+   <img alt="Chemin du dossier ULP pcb-gcode-master" width="75%" src="img/PCB/path_ULP.png" />
     </details>
 
 5. Config
 
    Ci dessous, se trouve les configs recommandées pour la CNC du makerlab. A adapter en fonction de la machine utilisée
    <details>
-    <img alt="ULP" width="75%" src="img/PCB/single_pass.png" />
-    <img alt="ULP option" width="75%" src="img/PCB/optionULP.png" />
-    <img alt="gcode option" width="75%" src="img/PCB/gcodeOption.png" />
+   <img alt="Configuration single pass pour PCB" width="75%" src="img/PCB/single_pass.png" />
+   <img alt="Options ULP pour génération du G-code" width="75%" src="img/PCB/optionULP.png" />
+   <img alt="Options de sortie G-code" width="75%" src="img/PCB/gcodeOption.png" />
     </details>
    Pour plus d'explications, il faut se référer à la doc de Victor Grand-Jean
 
@@ -122,7 +122,7 @@ En plus des soucis rencontrés ci-dessus, un autre est que Fusion 360 ne support
 
 # Workflow 2
 
-`KiCad → EasyTrace 5000 → OpenBuilds CONTROL → CNC`
+`KiCad → FlatCam → OpenBuilds CONTROL → CNC`
 
 ## Utilisation
 
@@ -130,6 +130,224 @@ En plus des soucis rencontrés ci-dessus, un autre est que Fusion 360 ne support
 
 ### PCB
 
-### CAM ([EasyTrace 5000](https://cam.eltryus.design))
+### CAM (FlatCam)
+
+#### installation
+
+- Librairie sur => https://www.lfd.uci.edu/~gohlke/pythonlibs/
+- Installation Python3.8.2.exe => https://www.python.org //Activé la route dans le Path.
+- Ouvrir Cmd.exe en Admin.
+
+```
+pip install PyQt5
+python -m pip install --upgrade pip
+pip install Matplotlib
+pip install Shapely
+pip install GEOS
+pip install svg.path
+pip install scipy
+pip install simplejson
+pip install Rtree‑0.9.4‑cp38‑cp38‑win32.whl
+pip install numpy‑1.18.4+mkl‑cp38‑cp38‑win32.whl
+```
+
+- Install x64 redistribuable VC++ : https://aka.ms/vs/16/release/vc_redist.x64.exe
+- Install FlatCam => https://bitbucket.org/jpcgt/flatcam/downloads/
+
+PS : intègre le langage Français.
+Attention, les virgules sont a placé au format Anglais c'est-à-dire avec un point.
+site de communication avec Marius Stanciu ;
+
+### Raison arrêt d'installation
+
+Certains packages nécessitent une vieille version de python (pré python3)
+
+# Workflow 3
+
+`KiCad → pcb2gcode → OpenBuilds CONTROL → CNC`
+
+## Utilisation
+
+### schéma
+
+### PCB
+
+1. Exporter les fichiers :
+
+- nom-F_Cu.gbr
+- nom-B_Cu.gbr
+- nom-Edge_Cuts.gbr
+- nom.drl
+
+### CAM (pcb2gcode)
+
+#### Installation de pcb2gcodeGUI
+
+1. Télécharger pcb2gcodeGUI depuis https://github.com/pcb2gcode/pcb2gcodeGUI/releases
+2. Extraire le .zip dans un dossier simple
+3. Lancer pcb2gcodeGUI.exe
+
+#### Utilisation de pcb2gcodeLaunch
+
+Le script `pcb2gcodeLaunch.py` automatise l'appel à pcb2gcode avec nettoyage des fichiers Gerber et du G-code pour compatibilité GRBL.
+
+##### Prérequis
+
+- Python 3 installé
+- pcb2gcodeGUI extrait (contient `pcb2gcode.exe`)
+- Fichiers Gerber exportés depuis KiCad (voir étape PCB ci-dessus)
+
+##### Lancement
+
+```bash
+python pcb2gcodeLaunch.py
+```
+
+Le menu principal propose :
+
+| Option | Action                                                               |
+| ------ | -------------------------------------------------------------------- |
+| 1      | Lancer pcb2gcode (demande le dossier et le nom de base des fichiers) |
+| 2      | Modifier les paramètres (sauvegardés dans `pcb2gcode_config.json`)   |
+| 3      | Afficher les paramètres actuels                                      |
+| 4      | Nettoyer des fichiers G-code existants pour compatibilité GRBL       |
+| 5      | Quitter                                                              |
+
+##### Option 1 — Lancer pcb2gcode
+
+Le script demande :
+
+1. Le chemin du dossier contenant les fichiers `.gbr` et `.drl`
+2. Le nom de base des fichiers (ex: `binaire` pour `binaire-F_Cu.gbr`)
+
+Il effectue ensuite automatiquement :
+
+- Vérification de la présence des 4 fichiers requis (Front, Back, Drill, Outline)
+- Nettoyage des métadonnées X2 (`G04 #@!`) des fichiers Gerber (incompatibles avec pcb2gcode)
+- Génération du G-code via pcb2gcode
+- Nettoyage du G-code généré pour GRBL (suppression de `G64`, `M6`, `M0`, `G04 P0`)
+
+Les fichiers `.ngc` sont générés dans un sous-dossier `output/`.
+
+##### Option 2 — Modifier les paramètres
+
+Les paramètres sont stockés dans `pcb2gcode_config.json`. Valeurs par défaut recommandées pour la CNC du makerlab :
+
+| Paramètre       | Valeur | Description                                  |
+| --------------- | ------ | -------------------------------------------- |
+| zsafe           | 5      | Hauteur de sécurité (mm)                     |
+| zchange         | 2      | Hauteur de changement d'outil (mm)           |
+| zwork           | -0.08  | Profondeur de gravure d'isolation (mm)       |
+| zdrill          | -2     | Profondeur de perçage (mm)                   |
+| zcut            | -2     | Profondeur de découpe du contour (mm)        |
+| cut-feed        | 300    | Vitesse d'avance de découpe (mm/min)         |
+| cut-speed       | 15000  | Vitesse broche découpe (tr/min)              |
+| cut-infeed      | 0.5    | Profondeur par passe de découpe (mm)         |
+| mill-feed       | 360    | Vitesse d'avance fraisage (mm/min)           |
+| mill-vertfeed   | 360    | Vitesse d'avance verticale fraisage (mm/min) |
+| mill-speed      | 15000  | Vitesse broche fraisage (tr/min)             |
+| cutter-diameter | 0.1    | Diamètre de la fraise (mm)                   |
+| drill-feed      | 300    | Vitesse d'avance perçage (mm/min)            |
+| drill-speed     | 15000  | Vitesse broche perçage (tr/min)              |
+| metric          | true   | Unités en mm                                 |
+| vectorial       | true   | Requis pour voronoi                          |
+| voronoi         | true   | Isolation par diagramme de Voronoï           |
+| zero-start      | true   | Place le passage en x, y > 0                 |
 
 ### CNC
+
+#### Préparation
+
+1. Connecter l’Arduino à l’ordinateur à l’aide du câble USB.
+2. Lancer OpenBuilds Control sur l’ordinateur.
+3. Sélectionner le port COM correspondant à l’Arduino, puis cliquer sur Connect.
+
+<img alt="Connexion de la CNC dans OpenBuilds Control" width="50%" src="img/PCB/connectCNC.png" />
+
+4. À l’arrière de la CNC, relever le disjoncteur afin de mettre la machine sous tension.
+5. Installer le PCB sur le support prévu à cet effet.
+6. Serrer les deux clamps à l’aide d’une clé plate.
+
+#### Calibration
+
+7. Refermer la porte de la machine.
+8. Cliquer sur le bouton Home All.
+   - La machine monte en Z puis se positionne en X0 Y0.
+     <img alt="Commande Home All dans OpenBuilds Control" width="50%" src="img/PCB/homeALL.png" />
+
+9. Vérifier que la mise à zéro est correcte.
+
+- Si nécessaire, cliquer sur les coordonnées et entrer 0 manuellement.
+  <img alt="Initialisation manuelle des coordonnées" width="50%" src="img/PCB/initManuelle.png" />
+
+10. S’éloigner du bord du PCB (par exemple X20 Y20).
+11. Ouvrir la porte et connecter l’aimant du palpeur sur la broche, puis refermer la porte.
+
+<img alt="Connexion du palpeur à la broche" width="50%" src="img/PCB/palpeur.png" />
+
+12. Cliquer sur Probe.
+
+<img alt="Lancement de la commande Probe" width="50%" src="img/PCB/probe.png" />
+
+13. Dans la fenêtre qui s’ouvre :
+    - sélectionner le palpeur utilisé
+    - indiquer une taille de 0 mm dans notre cas (si un autre type de palpeur est utilisé, entrer la valeur la plus précise possible, par exemple 0,01 mm).
+
+14. Valider la procédure.
+15. Une fois la calibration terminée, ouvrir la porte et retirer l’aimant de la broche.
+
+#### Usinage
+
+16. Ouvrir le fichier G-Code généré par Eagle.
+    <img alt="Ouvrir Gcode" width="50%" src="img/PCB/openGCODE.png" />
+
+17. Vérifier la visualisation du tracé afin de confirmer que le parcours correspond bien au PCB.
+
+18. Allumer la broche d’usinage.
+    <img alt="allumer probe" width="50%" src="img/PCB/OnProbe.jpg" />
+
+19. Refermer la porte.
+20. Lancer l’usinage.
+21. Une fois la gravure terminée :
+    - ouvrir la porte
+    - changer d’outil
+    - procéder au perçage (même opération que pour la gravure mais pas le même outil)
+22. Dans la génération du G-code des lignes M6 sont généré, elles servent au changement d’outil mais font craché le programme. Il faut donc toutes les supprimées
+
+23. Pour découper le PCB, entrer dans la console du G-code
+
+```
+Dans la console du G-Code entré :
+G21         		; mm
+G90        		; absolu
+G00 X-2 Y-2 Z5
+; --- Passe 1 ---	; Optionnelle
+G01 Z-0.4 F300 	; F = vitesse en mm/s
+G01 X10 		; longueur du PCB + 2
+G01 Y5		; largeur du PCB + 2
+G01 X-2
+G01 Y-2
+; --- Passe 2 ---
+G01 Z-0.8
+G01 X10
+G01 Y5
+G01 X-2
+G01 Y-2
+; --- Passe 3 ---
+G01 Z-2
+G01 X10
+G01 Y5
+G01 X-2
+G01 Y-2
+G00 Z5
+G00 X0 Y0
+```
+
+**ATETNION** après chaque changement d’outil, il est obligatoire de recalibrer l’axe Z à l’aide du palpeur.
+
+#### Fin de l’opération
+
+24. Éteindre la broche d’usinage.
+25. Couper l’alimentation générale à l’aide du disjoncteur.
+26. Retirer le PCB.
+27. Profiter de votre nouveau PCB usiné
