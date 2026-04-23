@@ -91,3 +91,50 @@ J'ai indiqué quelques recommandations pour chaque nombre de passage pour évite
 <details>
 <img alt="Exemple de remplissage laser" width="40%" src="img/laserCutting/remplissage.jpg" />
 </details>
+
+## fonctionnalités utiles
+
+### tracer l'image
+
+Grâce à l'option `Tracer l'image`, il possible de transformer une image en un format compréhensible par ligthburn. L'option se trouve dans `Outils > Tracer l'image` ou après avoir sélectionner l'image, `alt + t`
+
+### Aperçu
+
+Cette option permet de visualiser comment la découpeuse laser va faire son parcours. Une info utile visible dans cette option est le temps que ça va prendre. Un remplissage d'une forme augmente fortement le temps de découpe.
+
+### Paramètre d'optimisation
+
+Dans l'onglet `Laser`, il y a un bouton `Paramètre d'optimisation` qui permet de gagner un peu de temps et/ou éviter des pertes de bois. Par exemple, il est possible de faire en sorte de faire chaque groupe de forme un par un (tracer + découpe) à la place de tout tracer puis tout découper. Ce qui permet d'éviter de perdre toute une planche à cause d'un imprévu. ([vidéo explicative](https://youtu.be/w1hG1wv8tS4?si=oYMEtXWD7Yt3xqQb))
+
+### sélection groupé
+
+- Le groupe permet de lier plusieurs formes pour les manipuler en même temps.
+- En vert, tu vois la sélection active. (déplacer la souris vers la gauche)
+- En rouge, tu vois les autres éléments liés au même groupe. (déplacer la souris vers la droite)
+
+### remplissage décalé
+
+En plus des modes lignes et remplissage pour les calques, il y a aussi l'option `remplissage décalé` qui peut être utile pour des formes arrondies. Ce qui permet de gagner du temps sur le temps de découpe
+
+### Booléen
+
+En sélectionnant plusieurs formes, il est possible de les fusionner de différentes manières (union, intersection, soustraire). Une fonctionnalité utile liée, c'est l'assistant qui au survol de chaque type, montre le résultat que ça va donné. (`ctrl + b`)
+
+### décaler les formes
+
+`Décaler les formes` permet, en sélectionnant une forme, de la dupliquer vers l'extérieur ou l'intérieur pour imbriquer une même forme mais de tailles différentes sans devoir manuellement la dupliquer, changer la tailler, faire attention que les proportions restent correctes et centrer les formes (`ctrl + o`)
+
+### répétition matricielle / circulaire
+
+Via ces options, il est possible de dupliquer une forme pour créer une matrice contenant la forme sélectionnée. Exemple, après avoir finit de désigner un jeton de jeu, à la place de le dupliquer via `ctrl + d` et de replacer le tout pour prendre la place voulue, la répétition matricielle permet de choisir le nombre d'entité sur l'axe x et y désiré, ou indiquer la place maximum que ça doit prendre.
+
+### Appliquer le chemin au texte
+
+Il possible de faire suivre un chemin à un texte en sélection la forme et le texte désirés. Clique droit après la sélection, l'option `Appliquer le chemin au texte` sera proposé. Dans `Option de texte`, il est possible de changer l'alignement du texte avec la forme, l'espace qu'il prend, etc.
+
+### Afficher le laser lors d'un cadrage
+
+Voir le laser lors du cadrage facilite le placement de la planche ou vérifier que le laser n'aille pas à un endroit non désiré. Pour ça, il faut aller dans `Paramètre du périphérique > Paramètre de base > Autres options >` et activer :
+
+- Activer le bouton de déclenchement du laser
+- laser activé lors du cadrage : x,00% (de préférence une petite valeur)

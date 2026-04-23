@@ -185,7 +185,14 @@ Certains packages nécessitent une vieille version de python (pré python3)
 
 1. Télécharger pcb2gcodeGUI depuis https://github.com/pcb2gcode/pcb2gcodeGUI/releases
 2. Extraire le .zip dans un dossier simple
-3. Lancer pcb2gcodeGUI.exe
+
+#### Utilisation de pcb2gcodeGUI
+
+1. Lancer pcb2gcodeGUI.exe
+2. Importer les fichiers `.gbr`
+3. définir dossier pour les outputs
+4. set up paramètres pour common, mill, drill et outline
+5. start
 
 #### Utilisation de pcb2gcodeLaunch
 
