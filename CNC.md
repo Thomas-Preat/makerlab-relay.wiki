@@ -168,29 +168,44 @@ Certains packages nécessitent une vieille version de python (pré python3)
 
 ## Utilisation
 
-### schéma
+### schéma (Kicad)
 
-### PCB
+- faites votre schéma comme bon vous semble
+- choisissez judicieusement les footprints des composants pour la suite
+- taille trou : 1mm diamètre
 
-1. Exporter les fichiers :
+### PCB (Kicad)
 
-- nom-F_Cu.gbr
-- nom-B_Cu.gbr
-- nom-Edge_Cuts.gbr
-- nom.drl
+- taille des routes minimales : 0.8mm
+- taille max schéma 90mm x 70mm
+- se mettre dans la face `edge-cut` et entourer les composants d'un rectangle (pas besoin de plot cette face par après)
+
+1. Aller dans `File` :
+   - désactiver l'option `Use extended X2 format`
+
+2. Plot :
+   Cocher les différentes couches désirées parmis les suivantes :
+   - nom-F_Cu.gbr
+   - nom-B_Cu.gbr
+     Puis cliquer sur `Plot`
+
+3. Drill :
+   - Pour les fichiers Drill, cliquer sur `Generate Drill Files...`
+   - cocher PTH and NPTH in single file
+   - Generate
 
 ### CAM (pcb2gcode)
 
 #### Installation de pcb2gcodeGUI
 
-1. Télécharger pcb2gcodeGUI depuis https://github.com/pcb2gcode/pcb2gcodeGUI/releases
+1. Télécharger pcb2gcodeGUI depuis https://github.com/pcb2gcode/pcb2gcodeGUI/releases.
 2. Extraire le .zip dans un dossier simple
 
 #### Utilisation de pcb2gcodeGUI
 
 1. Lancer pcb2gcodeGUI.exe
 2. Importer les fichiers `.gbr`
-3. définir dossier pour les outputs
+3. définir un dossier pour les outputs
 4. set up paramètres pour common, mill, drill et outline
 5. start
 
@@ -226,10 +241,11 @@ Le script demande :
 
 1. Le chemin du dossier contenant les fichiers `.gbr` et `.drl`
 2. Le nom de base des fichiers (ex: `binaire` pour `binaire-F_Cu.gbr`)
+3. La taille du pcb
 
 Il effectue ensuite automatiquement :
 
-- Vérification de la présence des 4 fichiers requis (Front, Back, Drill, Outline)
+- Vérification de la présence des 3 fichiers requis (Front, Back, Drill)
 - Nettoyage des métadonnées X2 (`G04 #@!`) des fichiers Gerber (incompatibles avec pcb2gcode)
 - Génération du G-code via pcb2gcode
 - Nettoyage du G-code généré pour GRBL (suppression de `G64`, `M6`, `M0`, `G04 P0`)
@@ -260,6 +276,7 @@ Les paramètres sont stockés dans `pcb2gcode_config.json`. Valeurs par défaut 
 | vectorial       | true   | Requis pour voronoi                          |
 | voronoi         | true   | Isolation par diagramme de Voronoï           |
 | zero-start      | true   | Place le passage en x, y > 0                 |
+| ...             | ...    | ...                                          |
 
 ### CNC
 
@@ -277,18 +294,19 @@ Les paramètres sont stockés dans `pcb2gcode_config.json`. Valeurs par défaut 
 
 #### Calibration
 
-7. Refermer la porte de la machine.
+7. Refermer la porte de la machine. (il faut que le switch en haut à gauche de la porte soit actif)
 8. Cliquer sur le bouton Home All.
    - La machine monte en Z puis se positionne en X0 Y0.
+
      <img alt="Commande Home All dans OpenBuilds Control" width="50%" src="img/PCB/homeALL.png" />
 
 9. Vérifier que la mise à zéro est correcte.
+   - Si nécessaire, cliquer sur les coordonnées et entrer 0 manuellement.
 
-- Si nécessaire, cliquer sur les coordonnées et entrer 0 manuellement.
-  <img alt="Initialisation manuelle des coordonnées" width="50%" src="img/PCB/initManuelle.png" />
+     <img alt="Initialisation manuelle des coordonnées" width="50%" src="img/PCB/initManuelle.png" />
 
-10. S’éloigner du bord du PCB (par exemple X20 Y20).
-11. Ouvrir la porte et connecter l’aimant du palpeur sur la broche, puis refermer la porte.
+10. S’éloigner du bord du PCB (par exemple X2 Y2).
+11. Ouvrir la porte et connecter l’aimant du palpeur sur la broche, puis refermer la porte. (!! Le bouton de drill doit être sur off!!)
 
 <img alt="Connexion du palpeur à la broche" width="50%" src="img/PCB/palpeur.png" />
 
@@ -300,50 +318,64 @@ Les paramètres sont stockés dans `pcb2gcode_config.json`. Valeurs par défaut 
     - sélectionner le palpeur utilisé
     - indiquer une taille de 0 mm dans notre cas (si un autre type de palpeur est utilisé, entrer la valeur la plus précise possible, par exemple 0,01 mm).
 
-14. Valider la procédure.
+14. Valider la procédure (ilfaut que le bouton bleu affiche le message suivant pour que le test se fasse correctement : ).
 15. Une fois la calibration terminée, ouvrir la porte et retirer l’aimant de la broche.
 
 #### Usinage
 
-16. Ouvrir le fichier G-Code généré par Eagle.
-    <img alt="Ouvrir Gcode" width="50%" src="img/PCB/openGCODE.png" />
+16. Ouvrir le fichier G-Code généré par pcb2gcode.
 
-17. Vérifier la visualisation du tracé afin de confirmer que le parcours correspond bien au PCB.
+   <img alt="Ouvrir Gcode" width="50%" src="img/PCB/openGCODE.png" />
 
-18. Allumer la broche d’usinage.
+18. Vérifier la visualisation du tracé afin de confirmer que le parcours correspond bien au PCB.
+
+19. Allumer la broche d’usinage.
+
     <img alt="allumer probe" width="50%" src="img/PCB/OnProbe.jpg" />
 
-19. Refermer la porte.
-20. Lancer l’usinage.
-21. Une fois la gravure terminée :
+20. Refermer la porte.
+21. Lancer l’usinage.
+22. Une fois la gravure terminée :
     - ouvrir la porte
     - changer d’outil
+      - pour les routes (0,1mm diamètre):
+
+        <img alt="tête_routage" width="50%" src="img/PCB/IMG_2948.jpg" />
+
+      - pour le perçage (1mm diamètre):
+
+        <img alt="tête_perçage" width="50%" src="img/PCB/IMG_2950.jpg" />
+
+      - pour la découpe (3mm diamètre):
+
+        <img alt="tête_découpe" width="50%" src="img/PCB/IMG_2949.jpg" />
+
     - procéder au perçage (même opération que pour la gravure mais pas le même outil)
-22. Dans la génération du G-code des lignes M6 sont généré, elles servent au changement d’outil mais font craché le programme. Il faut donc toutes les supprimées
 
 23. Pour découper le PCB, entrer dans la console du G-code
 
+valeur du rectangle à changer : G01 X _aa_ et G01 Y _bb_. _aa_ et _bb_ étant la taille du pcb
+
 ```
-Dans la console du G-Code entré :
 G21         		; mm
 G90        		; absolu
 G00 X-2 Y-2 Z5
 ; --- Passe 1 ---	; Optionnelle
 G01 Z-0.4 F300 	; F = vitesse en mm/s
-G01 X10 		; longueur du PCB + 2
-G01 Y5		; largeur du PCB + 2
+G01 X60 		; longueur du PCB + 2
+G01 Y55		; largeur du PCB + 2
 G01 X-2
 G01 Y-2
 ; --- Passe 2 ---
 G01 Z-0.8
-G01 X10
-G01 Y5
+G01 X60
+G01 Y55
 G01 X-2
 G01 Y-2
 ; --- Passe 3 ---
 G01 Z-2
-G01 X10
-G01 Y5
+G01 X60
+G01 Y55
 G01 X-2
 G01 Y-2
 G00 Z5
@@ -357,4 +389,3 @@ G00 X0 Y0
 24. Éteindre la broche d’usinage.
 25. Couper l’alimentation générale à l’aide du disjoncteur.
 26. Retirer le PCB.
-27. Profiter de votre nouveau PCB usiné
