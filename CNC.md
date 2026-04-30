@@ -298,7 +298,7 @@ Les paramètres sont stockés dans `pcb2gcode_config.json`. Valeurs par défaut 
 8. Cliquer sur le bouton Home All.
    - La machine monte en Z puis se positionne en X0 Y0.
 
-     <img alt="Commande Home All dans OpenBuilds Control" width="50%" src="img/PCB/homeALL.png" />
+     <img alt="Commande Home All dans OpenBuilds Control" width="50%" src="img/PCB/homeAll.png" />
 
 9. Vérifier que la mise à zéro est correcte.
    - Si nécessaire, cliquer sur les coordonnées et entrer 0 manuellement.
