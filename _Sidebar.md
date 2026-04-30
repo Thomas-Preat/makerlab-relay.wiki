@@ -6,6 +6,7 @@
 - 🎨 [Création](laserCutting#création)
 - 🛠️ [Utilisation](laserCutting#utilisation)
 - ⚙️ [Paramètres d'utilisation](laserCutting#parametres-dutilisation)
+- 🧩 [Astuces & fonctionnalités](laserCutting#fonctionnalités-utiles)
 
 ## 🏭 [CNC pour PCB](CNC)
 
