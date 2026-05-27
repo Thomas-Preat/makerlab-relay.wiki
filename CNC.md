@@ -263,9 +263,9 @@ projets-pcb/
 └─ projetN/
    ├─ ...
    └─ output/
+```
 
 Chaque sous-dossier (`projet1`, `projet2`, ...) doit contenir les fichiers Gerber/Drill nommés avec la même base. Le script parcourt les sous-dossiers et lance la génération pour chacun, en plaçant les résultats dans `output/`.
-```
 
 #### Fichier de configuration
 
