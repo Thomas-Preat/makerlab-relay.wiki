@@ -18,15 +18,18 @@
     <img alt="Détection automatique du laser dans LightBurn" src="img/laserCutting/detecter_laser.png" />
     </details>
 - Le laser doit se deplacer automatiquement en bas a gauche.
-- Dans la console, tape `g92 x0 y0 z0` pour remettre les axes a zero.
+- Dans la console, tape `g92 x0 y0 z0` pour remettre les axes a zero. Sans cette commande, le laser n'est pas centré correctement et se déplacera au dela des limites physiques de la machine.
 - Place ta planche sur la surface de travail
 - Dans la section _déplacer_, dirige le laser pour le positionner à ta convenance. Le bouton `home` permet de positioner le laser en `0,0,0`
     <details>
     <img alt="Déplacement manuel de la tête laser" src="img/laserCutting/deplacer_laser.png" />
     </details>
 - Descends le laser (via `lightBurn` ou les molettes de la machine) jusqu’à ce que le cache rouge effleure la cale transparente puis enlève la cale.
-- Gere tes calques (d’abord dessiner, puis decouper)
-- Avec le bouton `Cadrer`, tu peux vérifier si ta zone de découpe est bien mise
+- Gere tes calques (d’abord dessiner, puis decouper).
+    <details>
+    <img alt="Déplacement manuel de la tête laser" src="img/laserCutting/opti_decoupe.png" />
+    </details>
+- Avec le bouton `Cadrer`, tu peux vérifier si ta zone de découpe est bien mise. Dans les options d'optimisation, il possible de changer l'ordre des coupes. (voir la section dédiés dans **Fonctionnalités utiles**)
     <details>
     <img alt="Cadrage de la zone de découpe" src="img/laserCutting/cadrage.png" />
     </details>

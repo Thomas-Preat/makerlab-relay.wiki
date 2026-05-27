@@ -211,72 +211,74 @@ Certains packages nécessitent une vieille version de python (pré python3)
 
 #### Utilisation de pcb2gcodeLaunch
 
-Le script `pcb2gcodeLaunch.py` automatise l'appel à pcb2gcode avec nettoyage des fichiers Gerber et du G-code pour compatibilité GRBL.
+Le script `pcb2gcodeLaunch.py` automatise l'appel à `pcb2gcode` (fourni par pcb2gcodeGUI) et ajoute des vérifications et nettoyages pour produire du G-code compatible GRBL.
 
-##### Prérequis
+#### Prérequis
 
 - Python 3 installé
-- pcb2gcodeGUI extrait (contient `pcb2gcode.exe`)
-- Fichiers Gerber exportés depuis KiCad (voir étape PCB ci-dessus)
+- `pcb2gcode.exe` (du package pcb2gcodeGUI) accessible — son chemin est défini dans `pcb2gcode_config.json`
+- Fichiers Gerber (`-F_Cu.gbr`, `-B_Cu.gbr`) et Drill (`.drl`) exportés depuis KiCad
 
-##### Lancement
+#### Lancement
 
 ```bash
 python pcb2gcodeLaunch.py
 ```
 
-Le menu principal propose :
+#### Que fait le script ?
 
-| Option | Action                                                               |
-| ------ | -------------------------------------------------------------------- |
-| 1      | Lancer pcb2gcode (demande le dossier et le nom de base des fichiers) |
-| 2      | Modifier les paramètres (sauvegardés dans `pcb2gcode_config.json`)   |
-| 3      | Afficher les paramètres actuels                                      |
-| 4      | Nettoyer des fichiers G-code existants pour compatibilité GRBL       |
-| 5      | Quitter                                                              |
+- Recherche automatique du fichier `Edge.Cuts` pour extraire les dimensions du PCB ; sinon demande la saisie manuelle.
+- Vérifie la présence des fichiers front/back/drill et affiche lesquels sont présents ou manquants.
+- Ignore la couche `back` si elle ne contient pas de pistes, ignore le `drill` s'il n'y a pas de perçages.
+- Lance `pcb2gcode` avec les options définies dans `pcb2gcode_config.json` pour générer les fichiers `.ngc` dans `output/`.
+- Génère un fichier `cuts.ngc` contenant une découpe rectangulaire autour du PCB (taille automatique ou saisie).
+- Nettoie le G-code produit pour GRBL (suppression des commandes incompatibles comme `G64`, `M6`, `M0`, `G04 P0`, etc.).
+- Si `pcb2gcode.exe` n'est pas trouvé, le script demande son chemin et le mémorise dans la configuration.
 
-##### Option 1 — Lancer pcb2gcode
+#### Menu (résumé)
 
-Le script demande :
+1. Lancer pcb2gcode — traiter un projet
+2. Modifier les paramètres — éditer `pcb2gcode_config.json`
+3. Afficher les paramètres
+4. Lancer pcb2gcode sur plusieurs projets — parcourt les sous-dossiers et lance la génération pour chacun
+5. Quitter
 
-1. Le chemin du dossier contenant les fichiers `.gbr` et `.drl`
-2. Le nom de base des fichiers (ex: `binaire` pour `binaire-F_Cu.gbr`)
-3. La taille du pcb
+##### pcb2gcode sur plusieurs projets
 
-Il effectue ensuite automatiquement :
+Pour cette option, il faut une architecture précise :
 
-- Vérification de la présence des 3 fichiers requis (Front, Back, Drill)
-- Nettoyage des métadonnées X2 (`G04 #@!`) des fichiers Gerber (incompatibles avec pcb2gcode)
-- Génération du G-code via pcb2gcode
-- Nettoyage du G-code généré pour GRBL (suppression de `G64`, `M6`, `M0`, `G04 P0`)
+```text
+projets-pcb/
+├─ projet1/
+│  ├─ projet1-F_Cu.gbr
+│  ├─ projet1-B_Cu.gbr
+│  ├─ projet1.drl
+│  ├─ projet1-Edge_Cuts.gbr   # optionnel — permet extraction automatique des dimensions
+│  └─ output/                 # créé par le script (cuts.ngc, *.ngc...)
+├─ projet2/
+│  ├─ projet2-F_Cu.gbr
+│  ├─ projet2-B_Cu.gbr
+│  ├─ projet2.drl
+│  └─ output/
+└─ projetN/
+   ├─ ...
+   └─ output/
 
-Les fichiers `.ngc` sont générés dans un sous-dossier `output/`.
+Chaque sous-dossier (`projet1`, `projet2`, ...) doit contenir les fichiers Gerber/Drill nommés avec la même base. Le script parcourt les sous-dossiers et lance la génération pour chacun, en plaçant les résultats dans `output/`.
+```
 
-##### Option 2 — Modifier les paramètres
+#### Fichier de configuration
 
-Les paramètres sont stockés dans `pcb2gcode_config.json`. Valeurs par défaut recommandées pour la CNC du makerlab :
+`pcb2gcode_config.json` doit contenir au minimum :
 
-| Paramètre       | Valeur | Description                                  |
-| --------------- | ------ | -------------------------------------------- |
-| zsafe           | 5      | Hauteur de sécurité (mm)                     |
-| zchange         | 2      | Hauteur de changement d'outil (mm)           |
-| zwork           | -0.08  | Profondeur de gravure d'isolation (mm)       |
-| zdrill          | -2     | Profondeur de perçage (mm)                   |
-| zcut            | -2     | Profondeur de découpe du contour (mm)        |
-| cut-feed        | 300    | Vitesse d'avance de découpe (mm/min)         |
-| cut-speed       | 15000  | Vitesse broche découpe (tr/min)              |
-| cut-infeed      | 0.5    | Profondeur par passe de découpe (mm)         |
-| mill-feed       | 360    | Vitesse d'avance fraisage (mm/min)           |
-| mill-vertfeed   | 360    | Vitesse d'avance verticale fraisage (mm/min) |
-| mill-speed      | 15000  | Vitesse broche fraisage (tr/min)             |
-| cutter-diameter | 0.1    | Diamètre de la fraise (mm)                   |
-| drill-feed      | 300    | Vitesse d'avance perçage (mm/min)            |
-| drill-speed     | 15000  | Vitesse broche perçage (tr/min)              |
-| metric          | true   | Unités en mm                                 |
-| vectorial       | true   | Requis pour voronoi                          |
-| voronoi         | true   | Isolation par diagramme de Voronoï           |
-| zero-start      | true   | Place le passage en x, y > 0                 |
-| ...             | ...    | ...                                          |
+- `pcb2gcode_exe`: chemin vers l'exécutable
+- `parametres`: dictionnaire d'options (ex. `zsafe`, `zwork`, `zcut`, `cutter-diameter`, `drill-feed`, `metric`, `vectorial`, `voronoi`, `zero-start`...)
+
+Utilisez l'option 2 du menu pour modifier et sauvegarder ces paramètres.
+
+#### Résultat
+
+Les fichiers générés se trouvent dans `[projet]/output/` (dont `cuts.ngc` et les `.ngc` produits par pcb2gcode).
 
 ### CNC
 
